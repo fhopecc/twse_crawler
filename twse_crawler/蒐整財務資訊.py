@@ -68,14 +68,17 @@ def 蒐整財務資訊(僅顯示落後資訊不予更新=False):
             from twse_crawler.財報爬蟲 import 爬取現流表
             if not 僅顯示落後資訊不予更新:
                 應更新季度 =  本季 - lag_quarter + 1
-                logger.info(f'下載{取民國季度(應更新季度)}財報')
-                下載季報包(*季別(應更新季度), 重新下載=True)
-                logger.info(f'爬取{取民國季度(應更新季度)}資產負債表')
-                爬取資產負債表(應更新季度)
-                logger.info(f'爬取{取民國季度(應更新季度)}損益表')
-                爬取損益表(應更新季度)
-                logger.info(f'爬取{取民國季度(應更新季度)}現流表')
-                爬取現流表(應更新季度)
+                try:
+                    logger.info(f'下載{取民國季度(應更新季度)}財報')
+                    下載季報包(*季別(應更新季度), 重新下載=True)
+                    logger.info(f'爬取{取民國季度(應更新季度)}資產負債表')
+                    爬取資產負債表(應更新季度)
+                    logger.info(f'爬取{取民國季度(應更新季度)}損益表')
+                    爬取損益表(應更新季度)
+                    logger.info(f'爬取{取民國季度(應更新季度)}現流表')
+                    爬取現流表(應更新季度)
+                except (RuntimeError, OSError) as e:
+                    logger.error(f'失敗，係發生{e}!')
     # 更新落後2月以上之月營收
     logger.info('更新落後2月以上之月營收')
     from twse_crawler.公開資訊觀測站爬蟲 import 抓取月營收彙總表
