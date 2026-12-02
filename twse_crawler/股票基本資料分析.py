@@ -98,6 +98,7 @@ def 查股票代號(股票, 查不到傳回鍵值=True):
     except: pass
     try:
         m = {'富邦台50':'006208'}
+        if 股票名稱 == '二信': return 股票名稱
         return m[股票名稱]
     except KeyError:
         df = 抓公司基本資料()

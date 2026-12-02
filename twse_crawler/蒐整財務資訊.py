@@ -23,11 +23,13 @@ def 蒐整財務資訊(僅顯示落後資訊不予更新=False):
     '''
     import twse_crawler
     import twse_crawler.股票基本資料分析
+    from twse_crawler.公開資訊觀測站爬蟲 import 抓公司基本資料
     from tabulate import tabulate
     from twse_crawler.行情分析 import 抓取近一週上市櫃收盤行情
     from zhongwen.時 import 自起日按日列舉迄今, 本季
     from zhongwen.表 import 表示
     import pandas as pd
+    抓公司基本資料()
     下市櫃股票代號 = twse_crawler.股票基本資料分析.取下市櫃股票代號()
     try:
         抓取近一週上市櫃收盤行情()

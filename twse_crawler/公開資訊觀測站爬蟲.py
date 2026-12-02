@@ -45,10 +45,14 @@ def 抓公司基本資料(加入興櫃公司=False):
               }
     def 爬取資料(類型):
         payload['TYPEK'] = 類型
-        response = requests.post(url, data=payload, verify=False)
+        # from zhongwen.檔 import 建立相容連線
+        # response = 建立相容連線().post(url, data=payload, timeout=30)
+        from zhongwen.檔 import 限時下載
+        response = 限時下載(url, 'post', data=payload, 整體時限=600)
         content = StringIO(response.text)
         return pd.read_html(content)[0]
-    df = pd.concat(爬取資料(類型) for 類型 in ['sii', 'otc', 'rotc'] )
+    # df = pd.concat(爬取資料(類型) for 類型 in ['sii', 'otc', 'rotc'] )
+    df = pd.concat(爬取資料(類型) for 類型 in ['sii', 'otc'] )
     df = df.query('公司名稱 != "公司名稱"') 
     df.rename(columns=刪空格, inplace=True)
     df['實收資本額(元)'] = df['實收資本額(元)'].astype('int64')
