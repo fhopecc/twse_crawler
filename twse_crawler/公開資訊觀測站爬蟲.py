@@ -17,6 +17,7 @@ cache = Cache(Path.home() / 'cache' / Path(__file__).stem)
 自結損益資料庫 = Path.home() / '.twse_crawler' / '資料庫' / '自結盈餘彙總表.db'
 股利分派資料庫 = Path.home() / '.twse_crawler' / '資料庫' / '股利分派資料庫'
 股利資料庫 = Path.home() / '.twse_crawler' / '資料庫' / '股利資料庫'
+股利資料庫 = Path.home() / '.twse_crawler' / '資料庫' / '股利資料庫'
 
 def 爬取公司基本資料():
     return 抓公司基本資料()
